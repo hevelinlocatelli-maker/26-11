@@ -1,0 +1,112 @@
+/* 1. Reset universal */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+/* 2. Estrutura principal e cores do corpo */
+body {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  background-color: #f6f3fa; /* Fundo cinza levemente lilás */
+  font-family: 'Poppins', sans-serif;
+}
+
+/* 3. Estilização e layout flexível do cabeçalho */
+.cabecalho {
+  padding: 15px 25px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background-color: #C8A2C8; /* Cor lilás */
+}
+
+.cabecalho h1 {
+  color: #fff;
+  font-size: 1.5rem;
+}
+
+.cabecalho-link {
+  color: #fff;
+  text-decoration: none;
+  font-weight: bold;
+}
+
+.cabecalho-link:hover {
+  text-decoration: underline;
+}
+
+/* 4. Área central com os cartões */
+main {
+  flex: 1;
+  padding: 40px 20px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 25px;
+  flex-wrap: wrap;
+}
+
+/* 5. Dimensões e efeito de virar o cartão */
+.cartao {
+  width: 260px;
+  height: 220px;
+  perspective: 1000px;
+  cursor: pointer;
+}
+
+.cartao-interno {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  transition: transform 0.6s;
+  transform-style: preserve-3d;
+}
+
+.cartao:hover .cartao-interno {
+  transform: rotateY(180deg);
+}
+
+.cartao-frente,
+.cartao-verso {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  backface-visibility: hidden;
+  background-color: #fff;
+  border: 2px solid #dcd0eb;
+  border-radius: 10px;
+  padding: 12px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  box-shadow: 0 4px 10px rgba(123, 82, 171, 0.15);
+}
+
+.cartao-verso {
+  background-color: #C8A2C8; /* Verso lilás */
+  color: #fff;
+  transform: rotateY(180deg);
+  padding: 20px;
+  line-height: 1.4;
+}
+
+.cartao-imagem {
+  width: 100%;
+  height: 110px;
+  object-fit: cover;
+  border-radius: 6px;
+  margin-bottom: 12px;
+}
+
+/* 6. Estilização do rodapé */
+footer {
+  background-color: #C8A2C8; /* Rodapé lilás */
+  color: #fff;
+  text-align: center;
+  padding: 15px;
+}
